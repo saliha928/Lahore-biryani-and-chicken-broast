@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><title>Admin Panel</title>
+<style>body{font-family:Poppins;padding:20px;background:#f7f1e3}input,textarea{width:100%;padding:8px;margin:6px 0;border:1px solid #ccc;border-radius:6px}button{background:#4a0e0e;color:#d4af37;border:none;padding:10px 16px;border-radius:6px;font-weight:600}</style></head>
+<body>
+<h2>Admin Panel - Lahore Biryani</h2>
+<div id="login"><input id="code" placeholder="Enter Code"><button onclick="check()">Login</button></div>
+<div id="panel" style="display:none">
+<h3>Edit Menu + Discounts + Images</h3>
+<textarea id="menuData" rows="20"></textarea><br>
+<button onclick="save()">Save Changes</button>
+<p style="font-size:12px">Edit JSON here. Change price, discount%, img link. Save will download new menu.json. Upload it to replace old one.</p>
+</div>
+<script>
+function check(){if(document.getElementById('code').value=='spy90'){document.getElementById('login').style.display='none';document.getElementById('panel').style.display='block';fetch('menu.json').then(r=>r.text()).then(t=>document.getElementById('menuData').value=t)}else alert('Wrong code')}
+function save(){let blob=new Blob([document.getElementById('menuData').value],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='menu.json';a.click()}
+</script></body></html>
