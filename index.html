@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lahore Biryani & Chicken Broast - Since 1984</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#4a0e0e;--gold:#d4af37;--cream:#f7f1e3;--dark:#1a0404}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:var(--cream);color:var(--dark)}
+.pattern{background-image:url('data:image/svg+xml,<svg width="60" height="60" xmlns="http://www.w3.org/2000/svg"><path d="M30 0L60 30L30 60L0 30Z" fill="none" stroke="%23d4af37" stroke-width="0.3" opacity="0.1"/></svg>')}
+.arch{border-radius:50% 50% 0 0 / 30% 30% 0 0}
+.header{background:var(--maroon);color:var(--cream);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.3)}
+.header h1{font-family:'Amiri',serif;font-size:18px;color:var(--gold)}
+.cart-btn{background:var(--gold);color:var(--maroon);border:none;padding:8px 14px;border-radius:20px;font-weight:600}
+.hero{background:linear-gradient(rgba(74,14,14,0.8),rgba(74,14,14,0.8)),url('https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?q=80&w=800') center/cover; color:var(--cream); text-align:center; padding:50px 20px}
+.hero h2{font-family:'Amiri',serif;font-size:32px;color:var(--gold);margin-bottom:8px}
+.hero p{font-size:14px;opacity:0.9;margin-bottom:20px}
+.discount-badge{background:var(--gold);color:var(--maroon);padding:6px 14px;border-radius:20px;font-weight:700;display:inline-block}
+.section{padding:30px 16px}
+.section h3{font-family:'Amiri',serif;color:var(--maroon);font-size:24px;text-align:center;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:1fr;gap:18px}
+.card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.1);border:2px solid var(--gold)}
+.card img{width:100%;height:180px;object-fit:cover}
+.card-body{padding:16px}
+.card h4{font-family:'Amiri',serif;color:var(--maroon);font-size:18px;margin-bottom:6px}
+.price{color:var(--maroon);font-weight:700;font-size:18px}
+.old-price{text-decoration:line-through;color:gray;font-size:13px;margin-left:6px}
+.qty{display:flex;gap:8px;margin-top:12px}
+.qty button{flex:1;background:var(--maroon);color:white;border:none;padding:10px;border-radius:8px;font-weight:600}
+.qty button.add{background:var(--gold);color:var(--maroon)}
+.footer{background:var(--dark);color:var(--cream);text-align:center;padding:20px;font-size:13px}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:200;align-items:center;justify-content:center;padding:20px}
+.modal.active{display:flex}
+.modal-box{background:white;border-radius:16px;padding:20px;width:100%;max-width:400px;max-height:90vh;overflow-y:auto}
+.input{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;margin-top:8px;font-size:14px}
+.btn{background:var(--maroon);color:white;border:none;padding:12px;border-radius:8px;width:100%;font-weight:600;margin-top:12px}
+.btn.gold{background:var(--gold);color:var(--maroon)}
+.hide{display:none}
+@media(min-width:768px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body class="pattern">
+
+<header class="header">
+<h1>Lahore Biryani & Chicken Broast</h1>
+<button class="cart-btn" onclick="openCart()">Cart <span id="cartCount">0</span></button>
+</header>
+
+<section class="hero arch">
+<h2>Daig Style Since 1984</h2>
+<p>Old Lahore Taste of Delhi Gate. Pure Desi Ghee. Family Trust.</p>
+<div class="discount-badge" id="discountText">15% OFF on Family Packs Today</div>
+</section>
+
+<section class="section">
+<h3>Family Biryani Packages</h3>
+<div class="grid" id="menuGrid"></div>
+</section>
+
+<section class="section">
+<h3>Chicken Broast & Extras</h3>
+<div class="grid" id="extrasGrid"></div>
+</section>
+
+<footer class="footer">
+<p>📍 Androon Lahore, Delhi Gate, Opposite Wazir Khan Mosque</p>
+<p>📞 0308 4374717 | JazzCash: 0308 4374717</p>
+<p>© 2026 Lahore Biryani & Chicken Broast. All Rights Reserved</p>
+</footer>
+
+<!-- Cart Modal -->
+<div class="modal" id="cartModal">
+<div class="modal-box">
+<h3 style="font-family:Amiri;color:var(--maroon)">Your Order</h3>
+<div id="cartItems"></div>
+<div style="margin-top:12px;font-weight:700">Total: Rs <span id="total">0</span></div>
+<button class="btn gold" onclick="checkout()">Order on WhatsApp</button>
+<button class="btn" onclick="closeCart()">Continue Shopping</button>
+</div>
+</div>
+
+<!-- Login + Details Modal -->
+<div class="modal" id="loginModal">
+<div class="modal-box">
+<h3 style="font-family:Amiri;color:var(--maroon)">Confirm Your Order</h3>
+<input class="input" id="custName" placeholder="Your Name">
+<input class="input" id="custPhone" placeholder="Your Number">
+<textarea class="input" id="custAddress" placeholder="Delivery Address"></textarea>
+<textarea class="input" id="custNote" placeholder="Extra Instructions"></textarea>
+<button class="btn" onclick="getLocation()">📍 Use My Current Location</button>
+<button class="btn gold" onclick="sendWhatsApp()">Send Order via WhatsApp</button>
+<button class="btn" onclick="closeLogin()">Cancel</button>
+</div>
+</div>
+
+<script>
+let cart = [];
+let menu = [];
+let locationText = "";
+
+async function loadMenu(){
+  let res = await fetch('menu.json');
+  menu = await res.json();
+  renderMenu();
+  applyDiscount();
+}
+
+function renderMenu(){
+  let menuGrid = document.getElementById('menuGrid');
+  let extrasGrid = document.getElementById('extrasGrid');
+  menuGrid.innerHTML = '';
+  extrasGrid.innerHTML = '';
+  
+  menu.filter(i=>i.category=='biryani').forEach(item=>{
+    menuGrid.innerHTML += cardHTML(item);
+  });
+  menu.filter(i=>i.category=='extras').forEach(item=>{
+    extrasGrid.innerHTML += cardHTML(item);
+  });
+}
+
+function cardHTML(item){
+  let discount = item.discount ? `<span class="old-price">Rs ${item.price}</span>` : '';
+  let finalPrice = item.discount ? Math.round(item.price*(1-item.discount/100)) : item.price;
+  return `<div class="card">
+    <img src="${item.img}" alt="${item.name}">
+    <div class="card-body">
+      <h4>${item.name}</h4>
+      <p style="font-size:13px;color:#555">${item.desc}</p>
+      <div class="price">Rs ${finalPrice} ${discount}</div>
+      <div class="qty">
+        <button onclick="addToCart('${item.id}',-1)">-</button>
+        <span id="qty${item.id}">0</span>
+        <button class="add" onclick="addToCart('${item.id}',1)">Add</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function addToCart(id,change){
+  let item = menu.find(m=>m.id==id);
+  let cartItem = cart.find(c=>c.id==id);
+  if(!cartItem && change>0){cart.push({...item,qty:1})}
+  else if(cartItem){cartItem.qty += change; if(cartItem.qty<=0) cart = cart.filter(c=>c.id!=id)}
+  updateCartUI();
+}
+
+function updateCartUI(){
+  let count = cart.reduce((a,b)=>a+b.qty,0);
+  document.getElementById('cartCount').innerText = count;
+  cart.forEach(i=>{
+    let qtyEl = document.getElementById('qty'+i.id);
+    if(qtyEl) qtyEl.innerText = i.qty;
+  });
+}
+
+function openCart(){
+  let html = cart.length==0 ? '<p>Cart is empty</p>' : cart.map(i=>`<div style="display:flex;justify-content:space-between;margin:8px 0"><span>${i.name} x${i.qty}</span><span>Rs ${getPrice(i)*i.qty}</span></div>`).join('');
+  document.getElementById('cartItems').innerHTML = html;
+  let total = cart.reduce((a,b)=>a+getPrice(b)*b.qty,0);
+  document.getElementById('total').innerText = total;
+  document.getElementById('cartModal').classList.add('active');
+}
+function closeCart(){document.getElementById('cartModal').classList.remove('active')}
+
+function getPrice(item){return item.discount ? Math.round(item.price*(1-item.discount/100)) : item.price}
+
+function checkout(){
+  if(cart.length==0){alert('Add items first');return}
+  closeCart();
+  document.getElementById('loginModal').classList.add('active');
+}
+
+function getLocation(){
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(pos=>{
+      locationText = `https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
+      alert('Location captured! It will be sent with order.');
+    },()=>alert('Allow location to send map link'));
+  } else alert('Location not supported');
+}
+
+function sendWhatsApp(){
+  let name = document.getElementById('custName').value;
+  let phone = document.getElementById('custPhone').value;
+  let address = document.getElementById('custAddress').value;
+  let note = document.getElementById('custNote').value;
+  
+  if(!name||!phone||!address){alert('Please fill name, number, address');return}
+  
+  let orderText = cart.map(i=>`${i.name} x${i.qty} = Rs ${getPrice(i)*i.qty}`).join('\n');
+  let total = cart.reduce((a,b)=>a+getPrice(b)*b.qty,0);
+  
+  let msg = `*New Order - Lahore Biryani & Chicken Broast*%0A%0A${orderText}%0A%0A*Total: Rs ${total}*%0A%0A*Customer Details*%0AName: ${name}%0APhone: ${phone}%0AAddress: ${address}%0ALocation: ${locationText||'Not shared'}%0ANote: ${note}`;
+  
+  window.open(`https://wa.me/923084374717?text=${msg}`,'_blank');
+  cart = []; updateCartUI(); closeLogin();
+}
+
+function closeLogin(){document.getElementById('loginModal').classList.remove('active')}
+
+function applyDiscount(){
+  let disc = menu.find(i=>i.discount);
+  if(disc) document.getElementById('discountText').innerText = `${disc.discount}% OFF on ${disc.name}`;
+}
+
+loadMenu();
+</script>
+</body>
+  </html>
