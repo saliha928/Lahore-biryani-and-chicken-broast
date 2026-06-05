@@ -1,0 +1,15 @@
+[
+{"id":"full","name":"Full Biryani Package","desc":"1kg rice, 300g roast, 200g zarda, shami/kabab, raita, salad","price":720,"discount":0,"img":"https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?q=80&w=400","category":"biryani"},
+{"id":"half","name":"Half Biryani Package","desc":"1/2kg rice, 200g thai piece, shami/kabab, raita, salad","price":620,"discount":15,"img":"https://images.unsplash.com/photo-1631511402809-a7525ca18f08?q=80&w=400","category":"biryani"},
+{"id":"zada","name":"Zada Biryani","desc":"200g rice, shami/kabab, raita, salad","price":360,"discount":0,"img":"https://images.unsplash.com/photo-1604908815075-6e3e9bde13b5?q=80&w=400","category":"biryani"},
+{"id":"roast","name":"Roast Leg Piece 300g","desc":"Premium chicken roast leg","price":380,"discount":0,"img":"https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?q=80&w=400","category":"extras"},
+{"id":"drum","name":"Drumstick","desc":"Crispy chicken drumstick","price":160,"discount":0,"img":"https://images.unsplash.com/photo-1562967914-608f82629710?q=80&w=400","category":"extras"},
+{"id":"kabab","name":"4 Sikh Kabab Plate","desc":"Traditional sikh kabab","price":240,"discount":10,"img":"https://images.unsplash.com/photo-1603360946369-dc9bb6258143?q=80&w=400","category":"extras"},
+{"id":"naan","name":"Naan","price":30,"discount":0,"img":"https://images.unsplash.com/photo-1626132647523-66bf8b9a85d3?q=80&w=400","category":"extras"},
+{"id":"waterbig","name":"Big Water","price":100,"discount":0,"img":"https://images.unsplash.com/photo-1523362628745-0c100150b504?q=80&w=400","category":"extras"},
+{"id":"watersmall","name":"Small Water","price":50,"discount":0,"img":"https://images.unsplash.com/photo-1523362628745-0c100150b504?q=80&w=400","category":"extras"},
+{"id":"cola","name":"1.5L Next Cola","price":200,"discount":0,"img":"https://images.unsplash.com/photo-1553456558-aff63285bdd1?q=80&w=400","category":"extras"},
+{"id":"zarda","name":"Zarda Matanjan Full","price":300,"discount":0,"img":"https://images.unsplash.com/photo-1604908815075-6e3e9bde13b5?q=80&w=400","category":"extras"},
+{"id":"zardahalf","name":"Zarda Matanjan Half","price":150,"discount":0,"img":"https://images.unsplash.com/photo-1604908815075-6e3e9bde13b5?q=80&w=400","category":"extras"},
+{"id":"shami","name":"Chicken Shami","price":80,"discount":0,"img":"https://images.unsplash.com/photo-1603360946369-dc9bb6258143?q=80&w=400","category":"extras"}
+]
